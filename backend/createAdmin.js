@@ -5,7 +5,11 @@ require('dotenv').config();
 
 const createAdmin = async () => {
   try {
-    const URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/salon_db';
+    const URI = process.env.MONGODB_URI;
+    if (!URI) {
+      console.error('ERROR: MONGODB_URI environment variable is missing!');
+      process.exit(1);
+    }
     await mongoose.connect(URI);
 
     const email = 'admin@lumieresalon.com';

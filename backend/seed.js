@@ -33,8 +33,11 @@ const services = [
   { name: 'Airbrush Makeup', description: 'Flawless, water-resistant airbrush foundation application.', durationMinutes: 75, price: 110, imageUrl: 'https://images.unsplash.com/photo-1487412947147-5cebf100ffc2?auto=format&fit=crop&q=80&w=800' }
 ];
 
-// Fallback to 127.0.0.1 or localhost
-const URI = process.env.MONGODB_URI || 'mongodb://127.0.0.1:27017/salon_db';
+const URI = process.env.MONGODB_URI;
+if (!URI) {
+  console.error('ERROR: MONGODB_URI environment variable is missing!');
+  process.exit(1);
+}
 
 mongoose.connect(URI, {
   serverSelectionTimeoutMS: 5000 // Don't hang forever if DB is not running
