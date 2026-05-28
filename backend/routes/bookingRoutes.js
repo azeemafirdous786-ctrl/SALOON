@@ -7,6 +7,15 @@ const { protect, adminOrStaff } = require('../middleware/auth');
 router.post('/', protect, async (req, res) => {
   try {
     const { serviceId, date, timeSlot, notes } = req.body;
+
+    // Check if the booking date is in the past
+    const bookingDate = new Date(date);
+    const today = new Date();
+    today.setHours(0, 0, 0, 0); // Normalize to midnight
+    if (bookingDate < today) {
+      return res.status(400).json({ message: 'Cannot book appointments for past dates' });
+    }
+
     const appointment = await Appointment.create({
       customer: req.user.id,
       service: serviceId,

@@ -11,6 +11,15 @@ const Booking = () => {
   const navigate = useNavigate();
   const token = localStorage.getItem('token');
 
+  // Helper to format today's date as YYYY-MM-DD
+  const getTodayDateString = () => {
+    const today = new Date();
+    const yyyy = today.getFullYear();
+    const mm = String(today.getMonth() + 1).padStart(2, '0');
+    const dd = String(today.getDate()).padStart(2, '0');
+    return `${yyyy}-${mm}-${dd}`;
+  };
+
   useEffect(() => {
     const fetchServices = async () => {
       try {
@@ -70,6 +79,7 @@ const Booking = () => {
               className="input-field"
               value={formData.date}
               onChange={(e) => setFormData({ ...formData, date: e.target.value })}
+              min={getTodayDateString()}
               required
             />
 
