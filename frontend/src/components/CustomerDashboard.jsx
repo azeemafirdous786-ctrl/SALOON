@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
 import { Link } from 'react-router-dom';
+import { API_BASE } from '../api';
 
 const CustomerDashboard = ({ user, token }) => {
   const [appointments, setAppointments] = useState([]);
@@ -10,7 +11,7 @@ const CustomerDashboard = ({ user, token }) => {
   useEffect(() => {
     const fetchAppointments = async () => {
       try {
-        const res = await axios.get('http://localhost:5000/api/bookings/my-appointments', {
+        const res = await axios.get(`${API_BASE}/api/bookings/my-appointments`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setAppointments(res.data);
@@ -24,7 +25,7 @@ const CustomerDashboard = ({ user, token }) => {
   const handleCancel = async (id) => {
     if (window.confirm("Are you sure you want to cancel this appointment?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/bookings/${id}`, {
+        await axios.delete(`${API_BASE}/api/bookings/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setAppointments(appointments.filter(app => app._id !== id));
@@ -37,7 +38,7 @@ const CustomerDashboard = ({ user, token }) => {
   const handleReviewSubmit = async (e) => {
     e.preventDefault();
     try {
-      await axios.post('http://localhost:5000/api/reviews', review, {
+      await axios.post(`${API_BASE}/api/reviews`, review, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setReviewMsg('Thank you for your feedback!');

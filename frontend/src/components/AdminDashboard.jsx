@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import axios from 'axios';
+import { API_BASE } from '../api';
 
 const AdminDashboard = ({ user, token }) => {
   const [appointments, setAppointments] = useState([]);
@@ -40,7 +41,7 @@ const AdminDashboard = ({ user, token }) => {
 
   const fetchAppointments = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/bookings', {
+      const res = await axios.get(`${API_BASE}/api/bookings`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setAppointments(res.data);
@@ -51,7 +52,7 @@ const AdminDashboard = ({ user, token }) => {
 
   const fetchStaff = async () => {
     try {
-      const res = await axios.get('http://localhost:5000/api/auth/staff', {
+      const res = await axios.get(`${API_BASE}/api/auth/staff`, {
         headers: { Authorization: `Bearer ${token}` }
       });
       setStaff(res.data);
@@ -62,7 +63,7 @@ const AdminDashboard = ({ user, token }) => {
 
   const handleStatusChange = async (appointmentId, newStatus) => {
     try {
-      await axios.put(`http://localhost:5000/api/bookings/${appointmentId}/status`, 
+      await axios.put(`${API_BASE}/api/bookings/${appointmentId}/status`, 
         { status: newStatus },
         { headers: { Authorization: `Bearer ${token}` } }
       );
@@ -81,7 +82,7 @@ const AdminDashboard = ({ user, token }) => {
     setFormErrors(errs);
     if (Object.keys(errs).length > 0) return;
     try {
-      await axios.post('http://localhost:5000/api/auth/add-staff', {
+      await axios.post(`${API_BASE}/api/auth/add-staff`, {
         ...formData,
         phone: formData.phone.replace(/\D/g, '')
       }, {
@@ -100,7 +101,7 @@ const AdminDashboard = ({ user, token }) => {
   const handleRemoveStaff = async (id) => {
     if (window.confirm("Are you sure you want to remove this staff member?")) {
       try {
-        await axios.delete(`http://localhost:5000/api/auth/staff/${id}`, {
+        await axios.delete(`${API_BASE}/api/auth/staff/${id}`, {
           headers: { Authorization: `Bearer ${token}` }
         });
         setStaff(staff.filter(member => member._id !== id));
